@@ -15,7 +15,7 @@ import pickle
 
 unk = '<UNK>'
 # Consult the PyTorch documentation for information on the functions used below:
-# https://pytorch.org/docs/stable/torch.html
+1# https://pytorch.org/docs/stable/torch.html
 class RNN(nn.Module):
     def __init__(self, input_dim, h):  # Add relevant parameters
         super(RNN, self).__init__()
@@ -31,13 +31,13 @@ class RNN(nn.Module):
 
     def forward(self, inputs):
         # [to fill] obtain hidden layer representation (https://pytorch.org/docs/stable/generated/torch.nn.RNN.html)
-        _, hidden = 
+        output, hidden = self.rnn(inputs)
         # [to fill] obtain output layer representations
-
-        # [to fill] sum over output 
-
+        z = self.W(output)
+        # [to fill] sum over output
+        z = torch.sum(z, dim=0)
         # [to fill] obtain probability dist.
-
+        predicted_vector = self.softmax(z)
         return predicted_vector
 
 
@@ -80,7 +80,7 @@ if __name__ == "__main__":
     model = RNN(50, args.hidden_dim)  # Fill in parameters
     # optimizer = optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
     optimizer = optim.Adam(model.parameters(), lr=0.01)
-    word_embedding = pickle.load(open('./word_embedding.pkl', 'rb'))
+    word_embedding = pickle.load(open('./Data_Embedding/word_embedding.pkl', 'rb'))
 
     stopping_condition = False
     epoch = 0
